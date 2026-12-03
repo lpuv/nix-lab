@@ -7,6 +7,7 @@ let
   receipts = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJpepW61sNjpDLlcB+FF8YDQUjEu2CUT+mOCs1USON2k root@receipts.internal.craftat.dev";
   finance = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICoBodQeGhu1oqTr8uar7OF7pXMRRcE5LxeuKXdCe0Cj root@finance.internal.craftcat.dev";
   twitch-miner = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFVWa8ujcarXMwQv7BdNwQAZqj9Ege2SuoW/rSYHwyhx root@twitch-miner.internal.craftcat.dev";
+  brightspace = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKzgTHbc41kZ/7BKQOFOo8PcVev2SVaCX+VtBhVn6ux7 root@brightspace";
 in
 {
   "pyrodactyl-db.env.age".publicKeys = [
@@ -57,6 +58,13 @@ in
   ];
   "firefly-app-key.age".publicKeys = [
     finance
+    luna
+  ];
+  "brightspace-mcp.env.age".publicKeys = [
+    brightspace
+  ];
+  "brightspace-mcp-caddy.env.age".publicKeys = [
+    brightspace
     luna
   ];
 }

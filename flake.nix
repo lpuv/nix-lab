@@ -190,6 +190,12 @@
             imports = [ ./hosts/monitor-lxc.nix ];
             deployment.targetHost = "monitor.internal.craftcat.dev";
           };
+        brightspace =
+          {name, nodes, ...}:
+          {
+            imports = [ ./hosts/brightspace-lxc.nix ];
+            deployment.targetHost = "brightspace.internal.craftcat.dev";
+          };
       };
 
       # It's also good practice to expose the raw NixOS configurations.
@@ -208,6 +214,7 @@
         "timeline-lxc" = mkNixosConfiguration ./hosts/timeline-lxc.nix;
         "home-lxc" = mkNixosConfiguration ./hosts/home-lxc.nix;
         "monitor-lxc" = mkNixosConfiguration ./hosts/monitor-lxc.nix;
+        "brightspace-lxc" = mkNixosConfiguration ./hosts/brightspace-lxc.nix;
       };
 
       devShells.${system}.default = pkgs.mkShell {

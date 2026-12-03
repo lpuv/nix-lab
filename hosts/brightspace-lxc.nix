@@ -1,0 +1,33 @@
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
+
+{
+  imports = [
+    ../modules/common.nix
+    ../modules/services/checkmk-agent.nix
+    ../modules/services/media/caddy.nix
+    ../modules/services/brightspace-mcp
+  ];
+
+  networking.hostName = "brightspace";
+
+  systemd.timers.podman-auto-update.wantedBy = [ "multi-user.target" ];
+
+  age.secrets = {
+    "caddy" = {
+      file = ../secrets/caddy.age;
+      owner = "caddy";
+      mode = "600";
+    };
+    "brightspace-mcp-caddy.env" = {
+      file = ../secrets/brightspace-mcp-caddy.env.age;
+      owner = "caddy";
+      mode = "600";
+    };
+    "brightspace-mcp.env".file = ../secrets/brightspace-mcp.env.age;
+  };
+}
