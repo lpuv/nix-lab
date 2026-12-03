@@ -33,7 +33,7 @@ in
       TimeoutStartSec = "30min";
     };
     script = ''
-      podman image exists ${image} || podman build --pull=newer --build-arg VERSION=${version} -t ${image} ${context}
+      podman image exists ${image} || podman build --network=host --pull=newer --build-arg VERSION=${version} -t ${image} ${context}
       podman images --format '{{.Repository}}:{{.Tag}}' | grep '^localhost/brightspace-mcp:' | grep -vx '${image}' | xargs -r podman rmi || true
     '';
   };
