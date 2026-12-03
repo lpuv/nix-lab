@@ -34,6 +34,7 @@ in
   "caddy.age".publicKeys = [
     media
     twitch-miner
+    brightspace
     luna
   ];
   "transmission.env.age".publicKeys = [
@@ -62,6 +63,7 @@ in
   ];
   "brightspace-mcp.env.age".publicKeys = [
     brightspace
+    luna
   ];
   "brightspace-mcp-caddy.env.age".publicKeys = [
     brightspace
