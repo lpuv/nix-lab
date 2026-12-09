@@ -102,5 +102,10 @@
       mode = "600";
     };
     "transmission.env".file = ../secrets/transmission.env.age;
+    "sonarr-cal.env" = {
+      file = ../secrets/sonarr-cal.env.age;
+      owner = "caddy";
+      mode = "600";
+    };
   };
 }

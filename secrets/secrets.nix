@@ -41,6 +41,10 @@ in
     media
     luna
   ];
+  "sonarr-cal.env.age".publicKeys = [
+    media
+    luna
+  ];
   "cloudflared.age".publicKeys = [
     cfproxy
     luna
