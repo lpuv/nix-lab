@@ -10,6 +10,8 @@
       ];
       environment = {
         ASPNETCORE_URLS = "http://+:9876";
+        # Required since the Aug 2026 image; existing data is /app/config/local.db
+        DB_CONNECTION = "sqlite";
       };
       extraOptions = [ "--dns=192.168.2.3" ];
       labels = { "io.containers.autoupdate" = "registry"; };
