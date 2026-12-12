@@ -1,10 +1,26 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 # shared front door for the mcp servers on this host: each one gets a caddy
 # vhost that only answers on a secret path, since claude.ai custom connectors
 # can't send auth headers of their own
 let
   cfg = config.services.mcpProxy;
+
+  # caddy expands a missing env var to "", which would put a server on //mcp
+  # with no secret at all, so refuse to start unless every secret is set
+  checkSecrets = pkgs.writeShellScript "mcp-check-secrets" (
+    lib.concatMapStrings (s: ''
+      if ! ${pkgs.gnugrep}/bin/grep -Eq '^[[:space:]]*(export[[:space:]]+)?${s.secretPathVar}=.+' ${s.envFile}; then
+        echo "${s.secretPathVar} is missing or empty in ${s.envFile}" >&2
+        exit 1
+      fi
+    '') (lib.attrValues cfg)
+  );
 in
 {
   options.services.mcpProxy = lib.mkOption {
@@ -38,6 +54,13 @@ in
   };
 
   config = lib.mkIf (cfg != { }) {
+    assertions = [
+      {
+        assertion = lib.allUnique (lib.mapAttrsToList (_: s: s.secretPathVar) cfg);
+        message = "services.mcpProxy: each server needs its own secretPathVar";
+      }
+    ];
+
     networking.firewall.allowedTCPPorts = [
       80
       443
@@ -45,6 +68,7 @@ in
 
     # one env file per server; systemd merges the list
     systemd.services.caddy.serviceConfig.EnvironmentFile = lib.mapAttrsToList (_: s: s.envFile) cfg;
+    systemd.services.caddy.serviceConfig.ExecStartPre = [ checkSecrets ];
 
     services.caddy.virtualHosts = lib.mapAttrs' (
       _: s:

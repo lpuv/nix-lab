@@ -37,6 +37,9 @@ in
     };
   };
 
+  # cached pdfs are only a speedup; drop ones nobody has opened in a month
+  systemd.tmpfiles.rules = [ "e /var/cache/private/ocw-mcp/pdf - - - 30d" ];
+
   services.mcpProxy.ocw = {
     hosts = [
       "ocw.mcp.internal.craftcat.dev"
