@@ -118,6 +118,8 @@
       # Unbound listens on 127.0.0.1 port 53 by default.
       upstream_dns = [
         "127.0.0.1:5335"
+        # Internal zone is authoritative on FreeIPA; send it there instead of Unbound.
+        "[/internal.craftcat.dev/]192.168.2.3"
       ];
     };
     filtering = {
