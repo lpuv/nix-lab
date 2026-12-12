@@ -10,10 +10,11 @@
     ../modules/common.nix
     ../modules/services/checkmk-agent.nix
     ../modules/services/media/caddy.nix
-    ../modules/services/brightspace-mcp
+    ../modules/services/mcp/common.nix
+    ../modules/services/mcp/brightspace
   ];
 
-  networking.hostName = "brightspace";
+  networking.hostName = "mcp";
 
   systemd.timers.podman-auto-update.wantedBy = [ "multi-user.target" ];
 

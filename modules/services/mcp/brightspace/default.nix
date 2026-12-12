@@ -2,7 +2,6 @@
 
 let
   version = "5.13.1";
-  publicHost = "brightspace.craftcat.dev";
   context = lib.fileset.toSource {
     root = ./.;
     fileset = lib.fileset.unions [ ./Containerfile ./entrypoint.sh ];
@@ -13,11 +12,6 @@ let
   image = "localhost/brightspace-mcp:${version}-${tag}";
 in
 {
-  networking.firewall.allowedTCPPorts = [
-    80
-    443
-  ];
-
   systemd.tmpfiles.rules = [
     "d /srv/brightspace-mcp 0700 2000 2000 -"
   ];
@@ -68,27 +62,19 @@ in
     after = [ "brightspace-mcp-image.service" ];
   };
 
-  # D2L_HTTP_TOKEN, MCP_PATH_SECRET
-  services.caddy.environmentFile = config.age.secrets."brightspace-mcp-caddy.env".path;
-
-  services.caddy.virtualHosts."brightspace.internal.craftcat.dev" = {
-    serverAliases = [ publicHost ];
-    # access logs would contain the secret path
-    logFormat = "output discard";
-    extraConfig = ''
-      import ${config.age.secrets.caddy.path}
-      handle /{$MCP_PATH_SECRET}/mcp {
-        rewrite * /mcp
-        reverse_proxy 127.0.0.1:18765 {
-          header_up Host 127.0.0.1:18765
-          header_up -Origin
-          header_up Authorization "Bearer {$D2L_HTTP_TOKEN}"
-          flush_interval -1
-        }
-      }
-      handle {
-        respond 404
-      }
+  services.mcpProxy.brightspace = {
+    hosts = [
+      "brightspace.mcp.internal.craftcat.dev"
+      "brightspace.craftcat.dev"
+      # the tunnel still points here until it's moved to the name above
+      "brightspace.internal.craftcat.dev"
+    ];
+    port = 18765;
+    # D2L_HTTP_TOKEN, MCP_PATH_SECRET
+    secretPathVar = "MCP_PATH_SECRET";
+    envFile = config.age.secrets."brightspace-mcp-caddy.env".path;
+    extraProxyConfig = ''
+      header_up Authorization "Bearer {$D2L_HTTP_TOKEN}"
     '';
   };
 }
