@@ -29,6 +29,12 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # mit opencourseware practice-problem mcp server
+    ocw-mcp = {
+      url = "github:lpuv/opencourseware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # ============================================================================

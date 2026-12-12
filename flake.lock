@@ -114,13 +114,34 @@
         "type": "github"
       }
     },
+    "ocw-mcp": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797096146,
+        "narHash": "sha256-giv+dnOcTCoIIOgVvi+rtop8I4ra0SH+yLFVNNkPc30=",
+        "owner": "lpuv",
+        "repo": "opencourseware",
+        "rev": "1731e3328ad4ca2124aedcea0f009d4dd2283068",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lpuv",
+        "repo": "opencourseware",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
         "checkmk-pr": "checkmk-pr",
         "colmena": "colmena",
         "flake-utils": "flake-utils",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "ocw-mcp": "ocw-mcp"
       }
     },
     "stable": {

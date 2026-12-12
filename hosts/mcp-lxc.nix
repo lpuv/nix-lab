@@ -12,6 +12,7 @@
     ../modules/services/media/caddy.nix
     ../modules/services/mcp/common.nix
     ../modules/services/mcp/brightspace
+    ../modules/services/mcp/ocw
   ];
 
   networking.hostName = "mcp";
@@ -30,5 +31,10 @@
       mode = "600";
     };
     "brightspace-mcp.env".file = ../secrets/brightspace-mcp.env.age;
+    "ocw-mcp-caddy.env" = {
+      file = ../secrets/ocw-mcp-caddy.env.age;
+      owner = "caddy";
+      mode = "600";
+    };
   };
 }

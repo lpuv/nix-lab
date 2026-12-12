@@ -73,4 +73,8 @@ in
     mcp
     luna
   ];
+  "ocw-mcp-caddy.env.age".publicKeys = [
+    mcp
+    luna
+  ];
 }

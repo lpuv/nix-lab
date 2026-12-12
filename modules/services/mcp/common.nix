@@ -60,8 +60,7 @@ in
             reverse_proxy 127.0.0.1:${toString s.port} {
               header_up Host 127.0.0.1:${toString s.port}
               header_up -Origin
-              ${lib.removeSuffix "\n" s.extraProxyConfig}
-              flush_interval -1
+              ${s.extraProxyConfig}flush_interval -1
             }
           }
           handle {
