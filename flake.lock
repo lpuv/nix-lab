@@ -121,11 +121,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797096704,
-        "narHash": "sha256-UrEyCei9jg/7HatN8dF4u0h+TmN/F0ONrAgViyrWy9E=",
+        "lastModified": 1797097667,
+        "narHash": "sha256-waDOBJQLnXcVFrtKpjZRGZk1dsckkg0NEjBcLlrAebA=",
         "owner": "lpuv",
         "repo": "opencourseware",
-        "rev": "ebe709abb75819725be8031bd8ea29323b55d344",
+        "rev": "85d31c806d7d64c3402a7e25870190b821d15fec",
         "type": "github"
       },
       "original": {
