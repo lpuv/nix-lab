@@ -41,6 +41,10 @@ in
     media
     luna
   ];
+  "windscribe-port.env.age".publicKeys = [
+    media
+    luna
+  ];
   "sonarr-cal.env.age".publicKeys = [
     media
     luna

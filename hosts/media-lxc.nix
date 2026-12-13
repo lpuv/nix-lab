@@ -102,6 +102,8 @@
       mode = "600";
     };
     "transmission.env".file = ../secrets/transmission.env.age;
+    # WINDSCRIBE_AUTH_HASH
+    "windscribe-port.env".file = ../secrets/windscribe-port.env.age;
     "sonarr-cal.env" = {
       file = ../secrets/sonarr-cal.env.age;
       owner = "caddy";

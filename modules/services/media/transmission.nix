@@ -37,6 +37,30 @@
       ];
 
      };
+
+    # Keeps a Windscribe ephemeral port forward alive (they expire weekly) and
+    # sets Transmission's peer port to it over RPC. Unofficial: uses the
+    # Windscribe app API with an authHash from a logged-in desktop app.
+    windscribe-port = {
+      image = "docker.io/dumbaspl/windscribe-ephemeral-port-torrent:latest";
+      environment = {
+        # transmission publishes 9091 on the host; RPC needs no auth
+        TRANSMISSION_URL = "http://127.0.0.1:9091";
+        # the tool insists on credentials; transmission ignores them with rpc auth off
+        TRANSMISSION_USERNAME = "unused";
+        TRANSMISSION_PASSWORD = "unused";
+      };
+      # WINDSCRIBE_AUTH_HASH
+      environmentFiles = [ config.age.secrets."windscribe-port.env".path ];
+      extraOptions = [
+        "--network=host"
+        "--cap-drop=ALL"
+        "--security-opt=no-new-privileges"
+        "--read-only"
+      ];
+      dependsOn = [ "transmission" ];
+      labels = { "io.containers.autoupdate" = "registry"; };
+    };
    };
 
   config.services.caddy.virtualHosts."dl.media.internal.craftcat.dev" = {
