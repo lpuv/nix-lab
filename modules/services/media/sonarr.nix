@@ -6,6 +6,9 @@
   };
 
   systemd.services.sonarr.serviceConfig = {
+    # Group-writable files/dirs so the rest of the media group (bazarr, transmission) can write
+    UMask = lib.mkForce "0002";
+
     # Revert #483483
     # LXC handles the isolation; systemd trying to do it again breaks .NET for some reason
     PrivateDevices = lib.mkForce false;

@@ -16,6 +16,8 @@
   systemd.services.bazarr.serviceConfig = {
     PrivateDevices = lib.mkForce false;
     PrivateUsers = lib.mkForce false;
+    # Group-writable subtitle files so other media services can replace them
+    UMask = "0002";
   };
 
   services.caddy.virtualHosts."bazarr.media.internal.craftcat.dev" = {
