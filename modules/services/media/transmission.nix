@@ -14,7 +14,7 @@
         TRANSMISSION_WEB_HOME = "/config/flood-for-transmission/";
         LOCAL_NETWORK = "192.168.2.0/24";
         WHITELIST = "*.*.*.*";
-        CONFIG_FILE = "/wg-config/ca-mtr-wg-001.conf";
+        CONFIG_FILE = "/wg-config/ca-trt-wg-001.conf";
         SKIP_DNS_OVERRIDE = "true";
       };
       extraOptions = [
