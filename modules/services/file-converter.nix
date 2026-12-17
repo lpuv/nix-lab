@@ -18,7 +18,7 @@ in
   ];
 
   services.caddy.virtualHosts."convert.craftcat.dev" = {
-    serverAliases = [ "convert.${config.networking.hostName}.internal.craftcat.dev" ];
+    serverAliases = [ "convert.mcp.internal.craftcat.dev" ];
     extraConfig = ''
       import ${config.age.secrets.caddy.path}
       root * ${site}
