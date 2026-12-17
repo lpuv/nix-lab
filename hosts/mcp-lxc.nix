@@ -13,6 +13,7 @@
     ../modules/services/mcp/common.nix
     ../modules/services/mcp/brightspace
     ../modules/services/mcp/ocw
+    ../modules/services/file-converter.nix
   ];
 
   networking.hostName = "mcp";

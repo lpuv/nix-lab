@@ -35,6 +35,12 @@
       url = "github:lpuv/opencourseware";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # browser-side file converter site
+    file-converter = {
+      url = "github:lpuv/file-converter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # ============================================================================

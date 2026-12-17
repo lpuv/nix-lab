@@ -59,6 +59,26 @@
         "type": "github"
       }
     },
+    "file-converter": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797550257,
+        "narHash": "sha256-4XeRHre2LzvepysvGpseb8aEhcVFXoeIeJorJGcrRPY=",
+        "owner": "lpuv",
+        "repo": "file-converter",
+        "rev": "c2e256e93639b2debc832a92baa2bf73a5a75978",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lpuv",
+        "repo": "file-converter",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems_2"
@@ -139,6 +159,7 @@
         "agenix": "agenix",
         "checkmk-pr": "checkmk-pr",
         "colmena": "colmena",
+        "file-converter": "file-converter",
         "flake-utils": "flake-utils",
         "nixpkgs": "nixpkgs",
         "ocw-mcp": "ocw-mcp"
