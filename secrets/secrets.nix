@@ -35,6 +35,7 @@ in
     media
     twitch-miner
     mcp
+    cfproxy
     luna
   ];
   "transmission.env.age".publicKeys = [

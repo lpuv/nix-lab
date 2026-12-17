@@ -10,7 +10,7 @@
     ../modules/common.nix
     ../modules/services/checkmk-agent.nix
     ../modules/services/media/bazarr.nix
-    ../modules/services/media/caddy.nix
+    ../modules/services/caddy.nix
     ../modules/services/media/flaresolverr.nix
     ../modules/services/media/jellyfin.nix
     ../modules/services/media/prowlarr.nix

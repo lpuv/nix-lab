@@ -9,7 +9,7 @@
   imports = [
     ../modules/common.nix
     ../modules/services/checkmk-agent.nix
-    ../modules/services/media/caddy.nix
+    ../modules/services/caddy.nix
     ../modules/services/mcp/common.nix
     ../modules/services/mcp/brightspace
     ../modules/services/mcp/ocw

@@ -11,7 +11,7 @@
     ../modules/common.nix
     ../modules/services/checkmk-agent.nix
     ../modules/services/twitch-miner.nix
-    ../modules/services/media/caddy.nix
+    ../modules/services/caddy.nix
   ];
 
   # Set the hostname for this container.
