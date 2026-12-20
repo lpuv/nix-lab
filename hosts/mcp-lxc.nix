@@ -14,6 +14,7 @@
     ../modules/services/mcp/brightspace
     ../modules/services/mcp/ocw
     ../modules/services/file-converter.nix
+    ../modules/services/claude-remote.nix
   ];
 
   networking.hostName = "mcp";

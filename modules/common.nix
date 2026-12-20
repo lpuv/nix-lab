@@ -4,6 +4,7 @@
 
   imports = [
     (modulesPath + "/virtualisation/proxmox-lxc.nix")
+    ./claude-access.nix
   ];
   boot.isContainer = true;
   # Supress systemd units that don't work because of LXC
