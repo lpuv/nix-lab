@@ -19,18 +19,47 @@ let
 
   home = "/var/lib/claude";
   workDir = "${home}/work";
+  domain = "internal.craftcat.dev";
+
+  # ed25519 host keys of every colmena host, from known_hosts and
+  # matching the agenix keys in secrets/secrets.nix where a host has one.
+  # a new host needs its key here before claude can reach it
+  hostKeys = {
+    media = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII/uOFftIZeJwH8Uzdhp8/dNuB99LgLbkCBUTrvgr1zk";
+    panel = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA55f+d/8U6RmUkyAFFTFJCFJZNc3wzFbt372AQvRhTW";
+    dns = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILSsbpk5MPFi/r1J9bL6wusL+MgCMjmM5GMel5zmlfwm";
+    cfproxy = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB4yG5KMgJEoQIEvmjO/mPRbdEa3XgqXVPmo4XbyyQhs";
+    trilium = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKQQl6yw9m4IU+2V3jZQFN+nPJydZrisE2nx8203qRb/";
+    finance = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICoBodQeGhu1oqTr8uar7OF7pXMRRcE5LxeuKXdCe0Cj";
+    twitch-miner = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFVWa8ujcarXMwQv7BdNwQAZqj9Ege2SuoW/rSYHwyhx";
+    changes = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAdqqN7h/VBft1St/GBTolzeaWGf/Cjulx4XqTr/DlFC";
+    timeline = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAQBTvmNm85zsM7wCS1zawuUDavrEQuRLNETlb0Wb715";
+    home = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFkkwtRixT8Nqne7ZFPVGJ2o585WRzsTmyR0+Xxw81Xs";
+    monitor = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIODW6IaDHSN2Xz+XS6Necb5IaH74CexwxciZ1DjoSfhY";
+    mcp = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKzgTHbc41kZ/7BKQOFOo8PcVev2SVaCX+VtBhVn6ux7";
+  };
+
+  # everywhere claude can log in: every host but this one
+  targets = lib.remove "mcp" (lib.attrNames hostKeys);
 
   sshConfig = pkgs.writeText "claude-ssh-config" ''
     # `ssh media` works as well as the full name
     CanonicalizeHostname yes
-    CanonicalDomains internal.craftcat.dev
+    CanonicalDomains ${domain}
 
-    Host *.internal.craftcat.dev
+    # only the keys in /etc/ssh/ssh_known_hosts, which nix manages; ignore
+    # anything written to ~/.ssh/known_hosts
+    StrictHostKeyChecking yes
+    UserKnownHostsFile /dev/null
+
+    # the hosts that let this user in: ${lib.concatStringsSep " " targets}
+    Host ${lib.concatMapStringsSep " " (h: "${h}.${domain}") targets}
       User claude
       IdentityFile ~/.ssh/id_ed25519
       IdentitiesOnly yes
-      # not every host key is in the repo, so trust each on first use
-      StrictHostKeyChecking accept-new
+      # they only accept mcp's ipv4 address (from= in claude-access.nix), and
+      # monitor has a bogus :: AAAA record
+      AddressFamily inet
   '';
 in
 {
@@ -50,6 +79,14 @@ in
     extraGroups = [ "systemd-journal" ];
   };
   users.groups.claude = { };
+
+  programs.ssh.knownHosts = lib.mapAttrs (name: publicKey: {
+    hostNames = [
+      "${name}.${domain}"
+      name
+    ];
+    inherit publicKey;
+  }) hostKeys;
 
   systemd.tmpfiles.rules = [
     "d ${home}/.ssh 0700 claude claude -"
