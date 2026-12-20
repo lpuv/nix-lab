@@ -69,6 +69,7 @@ in
     ];
     serviceConfig = {
       ExecStart = "${package}/bin/claude remote-control";
+      StandardOutput = "null";
       User = "claude";
       Group = "claude";
       WorkingDirectory = workDir;
