@@ -11,8 +11,7 @@ let
   cfg = config.services.claudeAccess;
 
   # generated on mcp as the claude user, so the private half never leaves it:
-  # paste /var/lib/claude/.ssh/id_ed25519.pub here
-  key = "ssh-ed25519 REPLACE_ME claude@mcp";
+  key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILjWO89o+h32/jnwyQluWyI1z/7PljZZRSEC0qY89V+O claude@mcp";
 
   # mcp.internal.craftcat.dev; an address because sshd runs with UseDns off,
   # so from= never matches a hostname
