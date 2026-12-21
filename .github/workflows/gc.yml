@@ -39,3 +39,19 @@ jobs:
           "$HESTIA_BIN" gc ${{ inputs.dry-run && '--dry-run' || '' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Report failure
+        if: failure()
+        run: |
+          title="$GITHUB_WORKFLOW failed"
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          n=$(gh issue list --state open --json number,title |
+            jq -r --arg t "$title" '[.[] | select(.title == $t)][0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body "$url"
+          else
+            gh issue create --title "$title" --body "$url"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

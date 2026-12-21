@@ -39,3 +39,18 @@ jobs:
           token: ${{ secrets.TALUSBOT_TOKEN }}
           inputs: ${{ inputs.input != 'all' && inputs.input || '' }}
           branch: update_flake_lock_action${{ inputs.input && inputs.input != 'all' && format('_{0}', inputs.input) || '' }}
+      - name: Report failure
+        if: failure()
+        run: |
+          title="$GITHUB_WORKFLOW failed"
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          n=$(gh issue list --state open --json number,title |
+            jq -r --arg t "$title" '[.[] | select(.title == $t)][0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body "$url"
+          else
+            gh issue create --title "$title" --body "$url"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
