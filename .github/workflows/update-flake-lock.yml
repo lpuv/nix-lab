@@ -21,6 +21,10 @@ jobs:
       - name: Update flake.lock
         uses: DeterminateSystems/update-flake-lock@main
         with:
+          git-author-name: talusbot
+          git-author-email: 96084788+talusbot@users.noreply.github.com
+          git-committer-name: talusbot
+          git-committer-email: 96084788+talusbot@users.noreply.github.com
           pr-title: "chore(flake): Update flake.lock" # Title of PR to be created
           pr-labels: |                  # Labels to be set on the PR
             dependencies
