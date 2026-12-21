@@ -2,7 +2,7 @@
  {
   virtualisation.oci-containers.containers = {
     lingarr = {
-      image = "docker.io/lingarr/lingarr:latest";
+      image = "docker.io/lingarr/lingarr:1.5.0";
       ports = ["9876:9876"];
       volumes = [
         "/media/media:/media/media/"
@@ -14,7 +14,6 @@
         DB_CONNECTION = "sqlite";
       };
       extraOptions = [ "--dns=192.168.2.3" ];
-      labels = { "io.containers.autoupdate" = "registry"; };
      };
    };
 

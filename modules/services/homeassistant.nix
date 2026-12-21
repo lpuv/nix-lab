@@ -15,11 +15,10 @@
         "/run/dbus:/run/dbus:ro"
       ];
       environment.TZ = "America/Toronto";
-      image = "ghcr.io/home-assistant/home-assistant:stable"; # Warning: if the tag does not change, the image will not be updated
+      image = "ghcr.io/home-assistant/home-assistant:2026.12.3";
       extraOptions = [ 
         "--network=host" 
       ];
-      labels = { "io.containers.autoupdate" = "registry"; };
       user = "root";
     };
 

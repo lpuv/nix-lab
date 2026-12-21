@@ -27,7 +27,7 @@ in
 
   virtualisation.oci-containers.containers = {
     "dns-doh-forwarder" = {
-      image = "docker.io/klutchell/dnscrypt-proxy:latest";
+      image = "docker.io/klutchell/dnscrypt-proxy:v2.1.22";
       autoStart = true;
       ports = [
         "5353:5053/udp"
@@ -42,7 +42,6 @@ in
       };
       # Ensure the path in 'cmd' matches the mount point exactly
       cmd = [ "-config" "/config/dnscrypt-proxy.toml" ];
-      labels = { "io.containers.autoupdate" = "registry"; };
     };
   };
 

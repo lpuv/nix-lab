@@ -92,7 +92,7 @@
 
     # -- Database Container --
     pyro-database = {
-      image = "docker.io/mariadb:10.11";
+      image = "docker.io/library/mariadb:10.11.20";
       ports = [
         "3306:3306"          # MariaDB
         "127.0.0.1:8081:80"  # Map the HOST 8081 to the NETWORK'S 80
@@ -101,13 +101,11 @@
       volumes = [ "/srv/pyrodactyl/database:/var/lib/mysql" ];
       # Load database credentials securely from the agenix-decrypted file.
       environmentFiles = [ config.age.secrets."pyrodactyl-db".path ];
-      labels = { "io.containers.autoupdate" = "registry"; };
     };
 
     # -- Cache Container --
     pyro-cache = {
-      image = "docker.io/redis:alpine";
-      labels = { "io.containers.autoupdate" = "registry"; };
+      image = "docker.io/library/redis:8.12.2-alpine";
       extraOptions = [
         "--network=container:pyro-database"
       ];
@@ -115,7 +113,7 @@
 
     # -- Pyrodactyl Panel Container --
     pyro-panel = {
-      image = "ghcr.io/blueprintframework/hydrodactyl:latest";
+      image = "ghcr.io/blueprintframework/hydrodactyl:v6.4.2";
       dependsOn = [ "pyro-database" "pyro-cache" ];
       # Expose the panel's port 80 only to the host on port 8081 for Nginx.
       volumes = [
@@ -127,7 +125,6 @@
       ];
       # Load panel configuration from the agenix-decrypted file.
       environmentFiles = [ config.age.secrets."pyrodactyl-panel".path ];
-      labels = { "io.containers.autoupdate" = "registry"; };
       extraOptions = [
         "--network=container:pyro-database"
       ];
@@ -135,7 +132,7 @@
 
     # -- Pterodactyl Wings Container --
     wings = {
-      image = "ghcr.io/pterodactyl/wings:latest";
+      image = "ghcr.io/pterodactyl/wings:v1.13.6";
       environment = {
         # These variables are good for consistency with the official compose file.
         TZ = "America/Toronto";
@@ -164,15 +161,13 @@
       extraOptions = [
         "--net=host"
       ];
-      labels = { "io.containers.autoupdate" = "registry"; };
     };
     playit-agent = {
-      image = "ghcr.io/playit-cloud/playit-agent:latest";
+      image = "ghcr.io/playit-cloud/playit-agent:2.1.1";
       extraOptions = [
         "--net=host"
       ];
       environmentFiles = [ config.age.secrets."playit-tunnel".path ];
-      labels = { "io.containers.autoupdate" = "registry"; };
     };
   };
 

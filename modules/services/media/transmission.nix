@@ -2,7 +2,7 @@
  {
   config.virtualisation.oci-containers.containers = {
     transmission = {
-      image = "docker.io/haugene/transmission-wireguard:main";
+      image = "docker.io/haugene/transmission-wireguard:main@sha256:25b14ad80b39757bbc5d8f545c99b5aa69feb98328206c14e3f4db30df513358";
       ports = ["9091:9091"];
       volumes = [
         "/media/torrents:/media/torrents"
@@ -23,7 +23,6 @@
         "--sysctl=net.ipv4.conf.all.src_valid_mark=1"
       ];
       privileged = true;
-      labels = { "io.containers.autoupdate" = "registry"; };
       entrypoint = lib.mkForce "/bin/sh";
 
       cmd = [
@@ -42,7 +41,7 @@
     # sets Transmission's peer port to it over RPC. Unofficial: uses the
     # Windscribe app API with an authHash from a logged-in desktop app.
     windscribe-port = {
-      image = "docker.io/dumbaspl/windscribe-ephemeral-port-torrent:latest";
+      image = "docker.io/dumbaspl/windscribe-ephemeral-port-torrent:3.0.0";
       environment = {
         # transmission publishes 9091 on the host; RPC needs no auth
         TRANSMISSION_URL = "http://127.0.0.1:9091";
@@ -59,7 +58,6 @@
         "--read-only"
       ];
       dependsOn = [ "transmission" ];
-      labels = { "io.containers.autoupdate" = "registry"; };
     };
    };
 

@@ -2,7 +2,7 @@
 {
   virtualisation.oci-containers.containers = {
     flaresolverr = {
-      image = "ghcr.io/flaresolverr/flaresolverr:latest";
+      image = "ghcr.io/flaresolverr/flaresolverr:v3.5.2";
       autoStart = true;
       ports = ["127.0.0.1:8191:8191"];
       environment = {
