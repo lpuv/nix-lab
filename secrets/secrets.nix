@@ -82,4 +82,8 @@ in
     mcp
     luna
   ];
+  "talusbot-token.age".publicKeys = [
+    mcp
+    luna
+  ];
 }
