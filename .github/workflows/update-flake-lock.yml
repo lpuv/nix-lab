@@ -1,7 +1,13 @@
 ---
 name: update-flake-lock
 on:  # yamllint disable-line rule:truthy
-  workflow_dispatch:  # to allow for manual trigger via github web ui
+  workflow_dispatch: # To allow triggering from web ui
+    inputs:
+      input:
+        description: Flake input to update
+        type: choice
+        options: [all, file-converter, ocw-mcp]
+        default: all
   schedule:
     - cron: '0 0 1 * *'  # runs monthly at 00:00
 
@@ -19,6 +25,7 @@ jobs:
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@main
       - name: Update flake.lock
+        id: update
         uses: DeterminateSystems/update-flake-lock@main
         with:
           git-author-name: talusbot
@@ -29,4 +36,6 @@ jobs:
           pr-labels: |                  # Labels to be set on the PR
             dependencies
             automated
-          token: ${{ secrets.GH_TOKEN_UPDATES }}
+          token: ${{ secrets.TALUSBOT_TOKEN }}
+          inputs: ${{ inputs.input != 'all' && inputs.input || '' }}
+          branch: update_flake_lock_action${{ inputs.input && inputs.input != 'all' && format('_{0}', inputs.input) || '' }}

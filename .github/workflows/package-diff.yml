@@ -1,0 +1,44 @@
+name: package-diff
+on:
+  pull_request:
+    paths: [flake.lock]
+permissions:
+  contents: read
+jobs:
+  diff:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - uses: DeterminateSystems/nix-installer-action@main
+      - uses: Mic92/hestia@v3
+      - name: Compare hosts
+        shell: bash
+        run: |
+          base=$(git rev-parse HEAD^1)
+          hosts=$(nix eval --json .#nixosConfigurations --apply builtins.attrNames | jq -r '.[]')
+          out="$RUNNER_TEMP/diff.md"
+          echo "## 📦 Package changes" > "$out"
+          for h in $hosts; do
+            attr="nixosConfigurations.$h.config.system.build.toplevel"
+            nix build "git+file://$PWD?rev=$base#$attr" -o "$RUNNER_TEMP/old"
+            nix build ".#$attr" -o "$RUNNER_TEMP/new"
+            {
+              printf '\n<details><summary>%s</summary>\n\n```\n' "$h"
+              nix run --inputs-from . nixpkgs#nvd -- --color never diff "$RUNNER_TEMP/old" "$RUNNER_TEMP/new"
+              printf '```\n</details>\n'
+            } >> "$out"
+            rm -f "$RUNNER_TEMP/old" "$RUNNER_TEMP/new"
+            free=$(df --output=avail -BG /nix | tail -1 | tr -dc 0-9)
+            [ "$free" -gt 25 ] || nix store gc
+          done
+          if [ "$(wc -c < "$out")" -gt 60000 ]; then
+            truncate -s 60000 "$out"
+            printf '\n```\n</details>\n\nTruncated.\n' >> "$out"
+          fi
+      - name: Comment as talusbot
+        run: gh pr comment "$PR" -R "$GITHUB_REPOSITORY" --edit-last --create-if-none --body-file "$RUNNER_TEMP/diff.md"
+        env:
+          GH_TOKEN: ${{ secrets.TALUSBOT_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
