@@ -15,6 +15,7 @@
     ../modules/services/mcp/ocw
     ../modules/services/file-converter.nix
     ../modules/services/claude-remote.nix
+    ../modules/services/talusbot.nix
   ];
 
   networking.hostName = "mcp";
