@@ -20,7 +20,7 @@
       PHOTON_API_USE_HTTPS = "true";
       # https://github.com/NixOS/nixpkgs/blob/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6/nixos/modules/services/web-apps/dawarich.nix#L36
       # why is http the default??
-      APPLICATION_OVERRIDE = "https"; # overrides http.
+      APPLICATION_PROTOCOL = "https"; # overrides http.
     };
   };
 
@@ -39,7 +39,7 @@
       extraConfig = ''
           proxy_set_header Host               $host;
           proxy_set_header X-Real-IP          $remote_addr;
-          proxy_set_header X-Forwarded_For    $proxy_add_x_forwarded_for;
+          proxy_set_header X-Forwarded-For    $proxy_add_x_forwarded_for;
           proxy_set_header X-Forwarded-Proto  $dawarich_forwarded_proto;
           proxy_set_header X-Forwarded-Host   $host;
           proxy_set_header X-Forwarded-Server $hostname;
