@@ -25,6 +25,7 @@ jobs:
       # REST cache deletes need actions:write
       actions: write
       contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v7
       - uses: DeterminateSystems/nix-installer-action@main
