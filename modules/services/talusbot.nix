@@ -23,19 +23,22 @@ let
         .[] | select(.subject.type == "Issue" or .subject.type == "PullRequest")
         | "\(.repository.full_name) \(.subject.url | split("/") | last) \(.subject.type)"')
 
+      failed=0
+
       handle() { # repo number kind
         local ids id status
         ids=$(gh api --paginate "repos/$1/$3/$2/comments?since=$since" --jq '
-          .[] | select(.user.login == "lpuv" and (.body | startswith("@talusbot "))) | .id') || return 0
+          .[] | select(.user.login == "lpuv" and (.body | startswith("@talusbot "))) | .id') || { failed=1; return 0; }
         for id in $ids; do
           # github answers 201 only the first time, so the reaction doubles as
           # the "already handled" marker
-          status=$(gh api -i "repos/$1/$3/comments/$id/reactions" -f content=eyes) || continue
+          status=$(gh api -i "repos/$1/$3/comments/$id/reactions" -f content=eyes) || { failed=1; continue; }
           [[ "''${status%%$'\n'*}" == *" 201"* ]] || continue
-          echo "<5>$1#$2: comment $id"
-          if ! gh api repos/lpuv/talusbot/actions/workflows/do.yml/dispatches -f ref=main \
+          echo "$1#$2: comment $id"
+          if ! gh api --silent repos/lpuv/talusbot/actions/workflows/do.yml/dispatches -f ref=main \
             -f "inputs[repo]=$1" -f "inputs[number]=$2" -f "inputs[comment]=$id" -f "inputs[kind]=$3"; then
             # undo the marker so the next check tries again
+            failed=1
             gh api -X DELETE "repos/$1/$3/comments/$id/reactions/$(tail -n 1 <<<"$status" | jq .id)" || true
           fi
         done
@@ -47,6 +50,10 @@ let
         if [ "$type" = PullRequest ]; then handle "$repo" "$number" pulls; fi
       done <<<"$threads"
 
+      # after a failure, keep looking back to the same point, for up to a day
+      if [ "$failed" = 1 ] && [[ "$since" > "$(date -u -d '1 day ago' +%FT%TZ)" ]]; then
+        next=$since
+      fi
       echo "$next" > "$state"
     '';
   };
@@ -66,6 +73,8 @@ in
       StateDirectory = "talusbot";
       Environment = "HOME=%S/talusbot";
       TimeoutStartSec = "2min";
+      # log our own output, but not systemd's start/stop lines every minute
+      SyslogLevel = "notice";
       LogLevelMax = "notice";
     };
   };
