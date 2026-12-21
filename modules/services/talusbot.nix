@@ -27,6 +27,8 @@ let
 
       handle() { # repo number kind
         local ids id status
+        # only a first filter: maintainers can edit other people's comments, so
+        # do.yml checks who last edited it before doing anything
         ids=$(gh api --paginate "repos/$1/$3/$2/comments?since=$since" --jq '
           .[] | select(.user.login == "lpuv" and (.body | startswith("@talusbot "))) | .id') || { failed=1; return 0; }
         for id in $ids; do
