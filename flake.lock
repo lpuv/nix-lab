@@ -66,11 +66,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797550360,
-        "narHash": "sha256-G8nSblZ8DYOupXjm06k7nvZQvkkflg1nvdoRzQaAEIQ=",
+        "lastModified": 1797888651,
+        "narHash": "sha256-FOSFpdJpje0c75lIwvY3ujE+Q5JKK/vc0STsNe6jJ2I=",
         "owner": "lpuv",
         "repo": "file-converter",
-        "rev": "1dfa5741ad8102acc34791b3251233a4d75dd1e7",
+        "rev": "42ff0bb6180b6fa9ce1fabddb84cbce52c649ff7",
         "type": "github"
       },
       "original": {
