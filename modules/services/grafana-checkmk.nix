@@ -2,7 +2,7 @@
 
 {
   virtualisation.oci-containers.containers."grafana" = {
-    image = "docker.io/grafana/grafana:13.0.2";
+    image = "docker.io/grafana/grafana:13.4.0";
     ports = [
       "3000:3000"
     ];
