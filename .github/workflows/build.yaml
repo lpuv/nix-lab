@@ -13,4 +13,21 @@ jobs:
       - uses: actions/checkout@v7
       - uses: DeterminateSystems/nix-installer-action@main
       - uses: Mic92/hestia@v3
-      - run: nix develop --command colmena build --no-build-on-target # --evaluator=streaming
+      - name: Build changed hosts
+        shell: bash
+        run: |
+          # The same systems colmena deploys, without having to load colmena.
+          nix eval --json .#colmenaHive.toplevel \
+            --apply 'builtins.mapAttrs (_: t: { out = t.outPath; drv = t.drvPath; })' > "$RUNNER_TEMP/hosts.json"
+          # If the cache already has a host, it built before. Asking also stops
+          # hestia's GC from deleting it, so there's no need to download it.
+          todo=()
+          while read -r host out drv; do
+            if nix path-info --store "http://$HESTIA_LISTEN" "$out" > /dev/null 2>&1; then
+              echo "$host: unchanged"
+            else
+              echo "$host: building"
+              todo+=("$drv^*")
+            fi
+          done < <(jq -r 'to_entries[] | "\(.key) \(.value.out) \(.value.drv)"' "$RUNNER_TEMP/hosts.json")
+          [ ${#todo[@]} -eq 0 ] || nix build --no-link --print-build-logs "${todo[@]}"
