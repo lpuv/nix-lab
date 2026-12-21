@@ -2,7 +2,7 @@
 
 {
   virtualisation.oci-containers.containers."checkmk" = {
-    image = "docker.io/checkmk/check-mk-raw:2.4.0-latest";
+    image = "docker.io/checkmk/check-mk-raw:2.4.0p44";
     
     ports = [
       "8080:5000"
@@ -25,7 +25,6 @@
       # Don't count failed checks while the site is still starting
       "--health-start-period=5m"
     ];
-    labels = { "io.containers.autoupdate" = "registry"; };
   };
 
   # Site tmp (pidfiles, sockets) lives on the persistent volume. Stale pidfiles

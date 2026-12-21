@@ -19,7 +19,6 @@
 
 
   virtualisation.docker.enable = true;
-  systemd.timers.podman-auto-update.wantedBy = [ "multi-user.target" ];
 
   # Set the hostname for this container.
   # This must match the node name in your flake.nix.

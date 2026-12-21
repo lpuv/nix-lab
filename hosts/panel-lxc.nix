@@ -12,7 +12,6 @@
   # This must match the node name in your flake.nix.
   networking.hostName = "panel";
 
-  systemd.timers.podman-auto-update.wantedBy = [ "multi-user.target" ];
 
 
   environment.systemPackages = with pkgs; [

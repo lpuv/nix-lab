@@ -19,7 +19,6 @@
 
   networking.hostName = "mcp";
 
-  systemd.timers.podman-auto-update.wantedBy = [ "multi-user.target" ];
 
   age.secrets = {
     "caddy" = {

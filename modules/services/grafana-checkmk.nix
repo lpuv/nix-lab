@@ -2,7 +2,7 @@
 
 {
   virtualisation.oci-containers.containers."grafana" = {
-    image = "docker.io/grafana/grafana-oss:latest";
+    image = "docker.io/grafana/grafana:13.0.2";
     ports = [
       "3000:3000"
     ];
@@ -13,6 +13,5 @@
       # This tells Grafana to automatically download the Checkmk plugin on startup!
       GF_INSTALL_PLUGINS = "checkmk-cloud-datasource"; 
     };
-    labels = { "io.containers.autoupdate" = "registry"; };
   };
 }

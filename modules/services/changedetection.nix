@@ -18,7 +18,7 @@
   # };
   virtualisation.oci-containers.containers = {
     changedetection-io = {
-      image = "docker.io/dgtlmoon/changedetection.io";
+      image = "docker.io/dgtlmoon/changedetection.io:0.71.4";
       ports = [
         "5000:5000"
       ];
@@ -26,11 +26,10 @@
         PLAYWRIGHT_DRIVER_URL = "ws://host.containers.internal:3000/?stealth=1&--disable-web-security=true";
       };
       volumes = [ "/srv/changedetection:/datastore" ];
-      labels = { "io.containers.autoupdate" = "registry"; };
     };
     playwright-chrome = {
       #image = "docker.io/browserless/chrome:latest";
-      image = "docker.io/dgtlmoon/sockpuppetbrowser:latest";
+      image = "docker.io/dgtlmoon/sockpuppetbrowser:latest@sha256:6f681d418f1fb4215ce3720968790b63fdd2385a087bafd90e37a812f16e66da";
       ports = [
         "3000:3000"
       ];
@@ -48,7 +47,6 @@
         DEFAULT_IGNORE_HTTPS_ERRORS = "true";
       };
       extraOptions = ["--shm-size=2g"];
-      labels = { "io.containers.autoupdate" = "registry"; };
     };
   };
 }
