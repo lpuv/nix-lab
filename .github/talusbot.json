@@ -1,0 +1,4 @@
+{
+  "setup": "curl -sSfL https://install.determinate.systems/nix | sh -s -- install --no-confirm\necho /nix/var/nix/profiles/default/bin >> \"$GITHUB_PATH\"",
+  "tools": ["Bash(nix eval:*)", "Bash(git add:*)"]
+}
