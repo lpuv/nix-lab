@@ -30,7 +30,6 @@
       extraOptions = [
         "--tty"
         "--interactive"
-        "--dns=132.206.44.21"
       ];
     };
   };
