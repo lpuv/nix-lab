@@ -18,7 +18,7 @@
   # };
   virtualisation.oci-containers.containers = {
     changedetection-io = {
-      image = "docker.io/dgtlmoon/changedetection.io:0.71.4";
+      image = "docker.io/dgtlmoon/changedetection.io:0.71.5";
       ports = [
         "5000:5000"
       ];
