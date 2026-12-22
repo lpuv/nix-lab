@@ -25,6 +25,7 @@ let
   # matching the agenix keys in secrets/secrets.nix where a host has one.
   # a new host needs its key here before claude can reach it
   hostKeys = {
+    pinwheel = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEoyMZ7SuyKkvW3uVa58EA7vdAJ3Qnr12kn00izS6D+C";
     media = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAII/uOFftIZeJwH8Uzdhp8/dNuB99LgLbkCBUTrvgr1zk";
     panel = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA55f+d/8U6RmUkyAFFTFJCFJZNc3wzFbt372AQvRhTW";
     dns = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILSsbpk5MPFi/r1J9bL6wusL+MgCMjmM5GMel5zmlfwm";
