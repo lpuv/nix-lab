@@ -86,4 +86,8 @@ in
     mcp
     luna
   ];
+  "checkmk-claude.age".publicKeys = [
+    mcp
+    luna
+  ];
 }
