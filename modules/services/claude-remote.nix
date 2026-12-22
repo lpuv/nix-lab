@@ -61,12 +61,47 @@ let
       # monitor has a bogus :: AAAA record
       AddressFamily inet
   '';
+
+  # instructions for claude, or any other agent that reads AGENTS.md
+  agentsMd = pkgs.writeText "claude-agents-md" ''
+    # Homelab debugging
+
+    ## Checkmk
+
+    Checkmk monitors the hosts. Its REST API is at
+    `https://monitor.craftcat.dev/cmk/check_mk/api/1.0`. Log in as the read-only
+    automation user `claude`, with the secret in
+    `${config.age.secrets."checkmk-claude".path}`.
+
+    Never print the secret or put it in a command's arguments. Pass the header
+    on stdin instead. For example, to list every service that isn't OK:
+
+    ```bash
+    printf 'Authorization: Bearer claude %s' "$(cat ${config.age.secrets."checkmk-claude".path})" |
+      curl -sS -G -H @- -H 'Accept: application/json' \
+        --data-urlencode 'query={"op": "!=", "left": "state", "right": "0"}' \
+        --data-urlencode 'columns=host_name' \
+        --data-urlencode 'columns=description' \
+        --data-urlencode 'columns=state' \
+        --data-urlencode 'columns=plugin_output' \
+        https://monitor.craftcat.dev/cmk/check_mk/api/1.0/domain-types/service/collections/all
+    ```
+
+    Hosts are at `/domain-types/host/collections/all`. This user is only for
+    reading, so if something in Checkmk needs changing, say so instead.
+  '';
 in
 {
   # this host is where claude runs from, not somewhere it logs in to
   services.claudeAccess.enable = false;
 
   environment.systemPackages = [ package ];
+
+  # read-only checkmk automation user, for the rest api on monitor
+  age.secrets."checkmk-claude" = {
+    file = ../../secrets/checkmk-claude.age;
+    owner = "claude";
+  };
 
   users.users.claude = {
     isSystemUser = true;
@@ -105,6 +140,8 @@ in
       "/run/current-system/sw"
     ];
     serviceConfig = {
+      # a copy, since claude may not load a symlink that leaves its directory
+      ExecStartPre = "${pkgs.coreutils}/bin/install -m 0444 ${agentsMd} ${workDir}/AGENTS.md";
       ExecStart = "${package}/bin/claude remote-control";
       StandardOutput = "null";
       User = "claude";
