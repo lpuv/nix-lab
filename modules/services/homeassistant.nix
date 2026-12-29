@@ -15,7 +15,7 @@
         "/run/dbus:/run/dbus:ro"
       ];
       environment.TZ = "America/Toronto";
-      image = "ghcr.io/home-assistant/home-assistant:2026.12.3";
+      image = "ghcr.io/home-assistant/home-assistant:2026.12.4";
       extraOptions = [ 
         "--network=host" 
       ];
