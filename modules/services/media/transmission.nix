@@ -2,7 +2,7 @@
  {
   config.virtualisation.oci-containers.containers = {
     transmission = {
-      image = "docker.io/haugene/transmission-wireguard:main@sha256:25b14ad80b39757bbc5d8f545c99b5aa69feb98328206c14e3f4db30df513358";
+      image = "docker.io/haugene/transmission-wireguard:main@sha256:2a872124b2975062e6f44742b2a8f2c7cad2bb58d23d50640a60b1228db2df4e";
       ports = ["9091:9091"];
       volumes = [
         "/media/torrents:/media/torrents"
