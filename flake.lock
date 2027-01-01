@@ -65,11 +65,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797888651,
-        "narHash": "sha256-FOSFpdJpje0c75lIwvY3ujE+Q5JKK/vc0STsNe6jJ2I=",
+        "lastModified": 1797971936,
+        "narHash": "sha256-ihzyQt4FK2JvjLDbU+/rM23s8qUUD3C7clnuLQ4N7cw=",
         "owner": "lpuv",
         "repo": "file-converter",
-        "rev": "42ff0bb6180b6fa9ce1fabddb84cbce52c649ff7",
+        "rev": "e950a91286be0eeaf076ef71f53c91cc05d0f2ef",
         "type": "github"
       },
       "original": {
@@ -98,11 +98,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "lastModified": 1798585937,
+        "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
         "type": "github"
       },
       "original": {
@@ -119,11 +119,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797889196,
-        "narHash": "sha256-RGSpDdQsMKFAXWLQ39FDH3UcY4NpAsSsxYwG63mkRI8=",
+        "lastModified": 1797971939,
+        "narHash": "sha256-DEqCTd07MG8OAmyf4RUHq4UTqufacAhck1fow7xH4xY=",
         "owner": "lpuv",
         "repo": "opencourseware",
-        "rev": "0c9f4f4361e3e311c88f234ef14162eab789da3c",
+        "rev": "80f19416b3fc8ac138dca45d96dfb67b44185b7a",
         "type": "github"
       },
       "original": {
